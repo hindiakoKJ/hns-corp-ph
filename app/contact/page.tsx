@@ -10,6 +10,7 @@ import HomeFooter from '@/components/ui/HomeFooter';
 import { CONCERNS, PRODUCTS, HONEYPOT_FIELD } from '@/components/contact/options';
 
 const TOPIC_MAP: Record<string, { product: string; concern: string }> = {
+  aiba:        { product: 'AIBA',             concern: 'Early access' },
   partnership: { product: 'HNS PH Solutions', concern: 'Partnership inquiry' },
   custom:      { product: 'HNS PH Solutions', concern: 'Custom build' },
   sales:       { product: 'Clerque',   concern: 'Sales inquiry' },

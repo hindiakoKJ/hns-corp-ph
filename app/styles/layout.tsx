@@ -1,35 +1,39 @@
 import type { Metadata } from 'next';
-import {
-  Limelight, Josefin_Sans, Jost, Archivo_Black, Cormorant_Garamond, Bricolage_Grotesque, Caveat,
-  Shippori_Mincho, Fredoka, Orbitron, Lilita_One, Cinzel_Decorative, IM_Fell_English, Quicksand,
-  Unbounded, Sora, Outfit, Instrument_Serif, DM_Mono,
-} from 'next/font/google';
 
-// Fonts for the style lab only — loaded on /styles, never on the real site.
-const limelight = Limelight({ subsets: ['latin'], weight: '400', variable: '--f-limelight', display: 'swap' });
-const josefin = Josefin_Sans({ subsets: ['latin'], variable: '--f-josefin', display: 'swap' });
-const jost = Jost({ subsets: ['latin'], variable: '--f-jost', display: 'swap' });
-const archivoBlack = Archivo_Black({ subsets: ['latin'], weight: '400', variable: '--f-archivo', display: 'swap' });
-const cormorant = Cormorant_Garamond({ subsets: ['latin'], weight: ['300', '400', '500', '600'], style: ['normal', 'italic'], variable: '--f-cormorant', display: 'swap' });
-const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--f-bricolage', display: 'swap' });
-const caveat = Caveat({ subsets: ['latin'], variable: '--f-caveat', display: 'swap' });
-const shippori = Shippori_Mincho({ subsets: ['latin'], weight: ['400', '700'], variable: '--f-shippori', display: 'swap' });
-const fredoka = Fredoka({ subsets: ['latin'], variable: '--f-fredoka', display: 'swap' });
-const orbitron = Orbitron({ subsets: ['latin'], variable: '--f-orbitron', display: 'swap' });
-const lilita = Lilita_One({ subsets: ['latin'], weight: '400', variable: '--f-lilita', display: 'swap' });
-const cinzelDeco = Cinzel_Decorative({ subsets: ['latin'], weight: ['400', '700'], variable: '--f-cinzel', display: 'swap' });
-const imFell = IM_Fell_English({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--f-imfell', display: 'swap' });
-const quicksand = Quicksand({ subsets: ['latin'], variable: '--f-quicksand', display: 'swap' });
-const unbounded = Unbounded({ subsets: ['latin'], variable: '--f-unbounded', display: 'swap' });
-const sora = Sora({ subsets: ['latin'], variable: '--f-sora', display: 'swap' });
-const outfit = Outfit({ subsets: ['latin'], variable: '--f-outfit', display: 'swap' });
-const instrument = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['normal', 'italic'], variable: '--f-instrument', display: 'swap' });
-const dmMono = DM_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--f-dmmono', display: 'swap' });
+// Fonts for the style lab only (/styles, noindex). They load in the visitor's browser from Google Fonts,
+// not at build time: next/font/google crashes on Google's newer font links and failed builds at random.
+// Each style in styles.css reads its face through a --f-* variable, set below.
+const GOOGLE_FONTS =
+  'https://fonts.googleapis.com/css2?display=swap'
+  + '&family=Limelight&family=Josefin+Sans:wght@300..700&family=Jost:wght@300..800&family=Archivo+Black'
+  + '&family=Cormorant+Garamond:ital,wght@0,300..600;1,300..600&family=Bricolage+Grotesque:wght@400..800'
+  + '&family=Caveat:wght@400..700&family=Shippori+Mincho:wght@400;700&family=Fredoka:wght@400..700'
+  + '&family=Orbitron:wght@400..900&family=Lilita+One&family=Cinzel+Decorative:wght@400;700'
+  + '&family=IM+Fell+English:ital@0;1&family=Quicksand:wght@400..700&family=Unbounded:wght@400..800'
+  + '&family=Sora:wght@300..800&family=Outfit:wght@300..800&family=Instrument+Serif:ital@0;1'
+  + '&family=DM+Mono:wght@400;500';
 
-const FONT_VARS = [
-  limelight, josefin, jost, archivoBlack, cormorant, bricolage, caveat, shippori, fredoka, orbitron,
-  lilita, cinzelDeco, imFell, quicksand, unbounded, sora, outfit, instrument, dmMono,
-].map((f) => f.variable).join(' ');
+const FONT_VARS = {
+  '--f-limelight': "'Limelight', serif",
+  '--f-josefin': "'Josefin Sans', sans-serif",
+  '--f-jost': "'Jost', sans-serif",
+  '--f-archivo': "'Archivo Black', sans-serif",
+  '--f-cormorant': "'Cormorant Garamond', serif",
+  '--f-bricolage': "'Bricolage Grotesque', sans-serif",
+  '--f-caveat': "'Caveat', cursive",
+  '--f-shippori': "'Shippori Mincho', serif",
+  '--f-fredoka': "'Fredoka', sans-serif",
+  '--f-orbitron': "'Orbitron', sans-serif",
+  '--f-lilita': "'Lilita One', sans-serif",
+  '--f-cinzel': "'Cinzel Decorative', serif",
+  '--f-imfell': "'IM Fell English', serif",
+  '--f-quicksand': "'Quicksand', sans-serif",
+  '--f-unbounded': "'Unbounded', sans-serif",
+  '--f-sora': "'Sora', sans-serif",
+  '--f-outfit': "'Outfit', sans-serif",
+  '--f-instrument': "'Instrument Serif', serif",
+  '--f-dmmono': "'DM Mono', monospace",
+} as React.CSSProperties;
 
 export const metadata: Metadata = {
   title: 'HNS Style Lab',
@@ -38,5 +42,11 @@ export const metadata: Metadata = {
 };
 
 export default function StylesLayout({ children }: { children: React.ReactNode }) {
-  return <div className={FONT_VARS}>{children}</div>;
+  return (
+    <>
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+      <link rel="stylesheet" href={GOOGLE_FONTS} precedence="default" />
+      <div style={FONT_VARS}>{children}</div>
+    </>
+  );
 }

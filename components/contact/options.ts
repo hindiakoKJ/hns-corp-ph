@@ -2,6 +2,7 @@
 // the /api/contact route (server), so the server only accepts listed values.
 
 export const CONCERNS: Record<string, string[]> = {
+  AIBA:         ['Early access', 'General question', 'Other'],
   'HNS PH Solutions': ['Custom build', 'Partnership inquiry', 'Press / Media', 'General question', 'Other'],
   Clerque:      ['Sales inquiry', 'Technical support', 'Feature request', 'Bug report', 'Other'],
   SariAssist:   ['App feedback', 'Bug report', 'Other'],
