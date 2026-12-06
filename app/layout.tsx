@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Manrope, IBM_Plex_Mono, Fraunces, Anton, Hanken_Grotesk, DM_Serif_Display, Cormorant_Garamond } from 'next/font/google';
+import { Space_Grotesk, Manrope, IBM_Plex_Mono, Fraunces, Anton, DM_Serif_Display, Cormorant_Garamond } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
 // Poster/brutalist display for the look-a mockup.
 const anton = Anton({ subsets: ['latin'], weight: ['400'], variable: '--font-anton', display: 'swap' });
 
 // Clean body sans for the indigo homepage (pairs with Fraunces headlines).
-const hanken = Hanken_Grotesk({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--font-hanken', display: 'swap' });
+// Self-hosted: Google Fonts now serves Hanken Grotesk through extension-less
+// /l/font links that next/font/google 15.5 cannot read, which broke every build.
+const hanken = localFont({ src: './fonts/HankenGrotesk-latin.woff2', weight: '400 700', variable: '--font-hanken', display: 'swap' });
 
 // Editorial display serif for the studio-direction homepage.
 const fraunces = Fraunces({
