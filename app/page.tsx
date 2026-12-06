@@ -23,6 +23,21 @@ const PILLARS = [
   { h: 'Offline, always', p: 'Writes locally and syncs on reconnect. A brownout never stops the sale.' },
 ];
 
+// AIBA: the flagship AI product (aiba.pro). One floor per department, as in the app.
+const AIBA_FLOORS = [
+  { n: 'I', h: 'Business Analysis', p: 'Process guides, maps and SOPs, written from your own discovery calls.' },
+  { n: 'II', h: 'Finance & Accounting', p: 'Payroll, inventory, bills, collections, and the month’s journals and tax.' },
+  { n: 'III', h: 'Sales & Customer', p: 'Posts, customer replies and quotes, drafted in your voice.' },
+  { n: 'IV', h: 'Operations', p: 'The day’s buy list, and prices that follow your costs.' },
+  { n: 'V', h: 'Development', p: 'A request turned into options, automation specs and app blueprints.' },
+  { n: 'VI', h: 'Security', p: 'What the business is connected to, and who did what.' },
+];
+const AIBA_STEPS = [
+  { h: 'The AI drafts', p: 'Every room brings its work in and drafts it, around the clock.' },
+  { h: 'Plain code checks', p: 'A separate checker recomputes every number. It never grades itself.' },
+  { h: 'A person approves', p: 'Nothing is paid, posted or sent until you say yes.' },
+];
+
 const CREDS = ['SEC-registered', 'BIR-registered', 'Naga City LGU', 'PhilGEPS Red Member', 'Claude for Startups', 'Google for Startups'];
 
 const CUSTOM: { icon: FeatureIconName; title: string; body: string }[] = [
@@ -89,6 +104,53 @@ export default function HomePage() {
               })}
             </ol>
           </nav>
+        </div>
+      </section>
+
+      {/* AIBA — the flagship, full width */}
+      <section className="hs-aiba" id="aiba" aria-labelledby="aiba-h">
+        <div className="hs-wrap hs-aiba-head">
+          <div className="hs-eyebrow">Flagship · Artificial intelligence</div>
+          <h2 className="hs-aiba-h" id="aiba-h">
+            <span className="mk">AIBA</span> A whole back office, staffed by AI.
+          </h2>
+          <p className="hs-sec-p">
+            Six departments and more than twenty rooms, each running one part of the business: payroll, stock,
+            bills, posts, customer replies, process guides. You walk in each morning to one short list of what
+            needs you.
+          </p>
+        </div>
+
+        <figure className="hs-aiba-plate">
+          <img
+            src="/art/aiba-office.jpg"
+            width={2452}
+            height={1534}
+            loading="lazy"
+            decoding="async"
+            alt="The AIBA office at dusk, drawn from above: rows of desks for GL & Tax, Payroll, Inventory, Accounts Payable and Accounts Receivable, a glass meeting room, a pantry and reception, city lights in the windows"
+          />
+          <figcaption className="hs-plaque hs-aiba-plaque"><b>Plate II</b>The AIBA office, Floor II: Finance &amp; Accounting</figcaption>
+        </figure>
+
+        <div className="hs-wrap">
+          <ol className="hs-aiba-floors">
+            {AIBA_FLOORS.map((f) => (
+              <li key={f.n}><span className="n">Floor {f.n}</span><h3>{f.h}</h3><p>{f.p}</p></li>
+            ))}
+          </ol>
+
+          <div className="hs-aiba-steps">
+            {AIBA_STEPS.map((x, i) => (
+              <div key={x.h}><span className="k">{i + 1}</span><div><h4>{x.h}</h4><p>{x.p}</p></div></div>
+            ))}
+          </div>
+
+          <div className="hs-aiba-acts">
+            <a href="https://aiba.pro" className="hs-btn hs-btn-indigo">Visit aiba.pro ↗</a>
+            <Link href="/contact" className="hs-btn hs-btn-ghost">Talk to us about AIBA</Link>
+            <span className="hs-aiba-note">Early access, by invitation</span>
+          </div>
         </div>
       </section>
 

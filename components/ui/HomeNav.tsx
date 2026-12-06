@@ -35,6 +35,7 @@ export default function HomeNav() {
         </Link>
 
         <nav className="hs-nlinks">
+          <a href="/#aiba">AIBA</a>
           <a href="/#products">Products</a>
           <a href="/#sovereign">Why sovereign</a>
           <Link href="/compliance">Compliance</Link>
@@ -53,6 +54,7 @@ export default function HomeNav() {
 
       {open && (
         <div className="hs-mmenu">
+          <a href="/#aiba" onClick={close}>AIBA</a>
           <a href="/#products" onClick={close}>Products</a>
           <a href="/#sovereign" onClick={close}>Why sovereign</a>
           <Link href="/compliance" onClick={close}>Compliance</Link>
