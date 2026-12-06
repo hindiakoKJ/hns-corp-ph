@@ -72,8 +72,20 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* AIBA, the flagship: the whole building, every floor at once (drawn by ba-agent tools/hns_building.py) */}
-          <figure className="hs-ohero-aiba">
+          {/* AIBA, the flagship: the headline, then the whole building, every floor at once (drawn by ba-agent tools/hns_building.py) */}
+          <div className="hs-ohero-aiba">
+          <div className="hs-ohero-aiba-head">
+            <div className="hs-eyebrow">Flagship · Artificial intelligence</div>
+            <p className="hs-ohero-aiba-h">
+              <span className="mk">AIBA</span> A whole back office, staffed by AI.
+            </p>
+            <p className="hs-ohero-aiba-p">
+              {AIBA_FLOORS.length} floors and {AIBA_WINGS} wings, each wing running one part of the business: payroll,
+              stock, bills, posts, customer replies, process guides. You walk in each morning to one short list of
+              what needs you.
+            </p>
+          </div>
+          <figure className="hs-ohero-aiba-fig">
             <a href="https://aiba.pro" className="hs-ohero-aiba-art">
               <img
                 src="/art/aiba-building.svg"
@@ -89,6 +101,7 @@ export default function HomePage() {
               <a href="https://aiba.pro" className="go">aiba.pro ↗</a>
             </figcaption>
           </figure>
+          </div>
         </div>
         <div className="hs-plaque" aria-hidden="true"><b>Plate I</b>Harbour at dusk, below Mt. Isarog</div>
       </section>
@@ -129,17 +142,7 @@ export default function HomePage() {
 
       {/* AIBA — the flagship, full width */}
       <section className="hs-aiba" id="aiba" aria-labelledby="aiba-h">
-        <div className="hs-wrap hs-aiba-head">
-          <div className="hs-eyebrow">Flagship · Artificial intelligence</div>
-          <h2 className="hs-aiba-h" id="aiba-h">
-            <span className="mk">AIBA</span> A whole back office, staffed by AI.
-          </h2>
-          <p className="hs-sec-p">
-            {AIBA_FLOORS.length} floors and {AIBA_WINGS} wings, each wing running one part of the business: payroll,
-            stock, bills, posts, customer replies, process guides. You walk in each morning to one short list of what
-            needs you.
-          </p>
-        </div>
+        <h2 className="hs-sr" id="aiba-h">AIBA: the floors and how the work is checked</h2>
 
         <figure className="hs-aiba-plate">
           <img
