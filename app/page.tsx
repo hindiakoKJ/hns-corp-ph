@@ -59,32 +59,26 @@ export default function HomePage() {
         <div className="hs-ohero-art" role="img" aria-label="Oil painting of a Bicol harbour at dusk: a bangka on the water below Mt. Isarog, the sun setting on the horizon" />
         <div className="hs-ohero-scrim" aria-hidden="true" />
         <div className="hs-ohero-in">
-          <div className="hs-ohero-copy">
-            <div className="hs-badge"><span className="d" /> SEC · BIR · Naga City LGU · PhilGEPS Red Member</div>
-            <h1 className="hs-sr">HNS PH Solutions</h1>
-            <div className="hs-acts">
-              <a href="#directory" className="hs-btn hs-btn-indigo">Browse the apps</a>
-            </div>
-            <div className="hs-stats">
-              <div className="hs-stat"><b>12</b><span>Shipped</span></div>
-              <div className="hs-stat"><b>100%</b><span>PH-hosted</span></div>
-              <div className="hs-stat"><b>6</b><span>Backers</span></div>
-            </div>
-          </div>
-
-          {/* AIBA, the flagship: the headline, then the whole building, every floor at once (drawn by ba-agent tools/hns_building.py) */}
-          <div className="hs-ohero-aiba">
-          <div className="hs-ohero-aiba-head">
+          {/* AIBA is the hero: the headline and actions on the left, the building on the right */}
+          <div className="hs-ohero-copy hs-hero-aiba">
             <div className="hs-eyebrow">Flagship · Artificial intelligence</div>
-            <p className="hs-ohero-aiba-h">
-              <span className="mk">AIBA</span> A whole back office, staffed by AI.
-            </p>
-            <p className="hs-ohero-aiba-p">
+            <h1 className="hs-hero-aiba-h">
+              <span className="mk">AIBA</span>
+              A whole back office, staffed by AI.
+            </h1>
+            <p className="hs-hero-aiba-p">
               {AIBA_FLOORS.length} floors and {AIBA_WINGS} wings, each wing running one part of the business: payroll,
               stock, bills, posts, customer replies, process guides. You walk in each morning to one short list of
               what needs you.
             </p>
+            <div className="hs-acts">
+              <a href="https://aiba.pro" className="hs-btn hs-btn-indigo">Visit aiba.pro ↗</a>
+              <Link href="/contact?topic=aiba" className="hs-btn hs-btn-ghost">Request early access</Link>
+            </div>
+            <p className="hs-hero-aiba-note">Early access, by invitation · Built by HNS PH Solutions, Naga City</p>
           </div>
+
+          <div className="hs-ohero-aiba">
           <figure className="hs-ohero-aiba-fig">
             <a href="https://aiba.pro" className="hs-ohero-aiba-art">
               <img
@@ -103,7 +97,6 @@ export default function HomePage() {
           </figure>
           </div>
         </div>
-        <div className="hs-plaque" aria-hidden="true"><b>Plate I</b>Harbour at dusk, below Mt. Isarog</div>
       </section>
 
       {/* the directory — a framed placard hung over the painting's lower edge */}
@@ -171,7 +164,7 @@ export default function HomePage() {
 
           <div className="hs-aiba-acts">
             <a href="https://aiba.pro" className="hs-btn hs-btn-indigo">Visit aiba.pro ↗</a>
-            <Link href="/contact" className="hs-btn hs-btn-ghost">Talk to us about AIBA</Link>
+            <Link href="/contact?topic=aiba" className="hs-btn hs-btn-ghost">Talk to us about AIBA</Link>
             <span className="hs-aiba-note">Early access, by invitation</span>
           </div>
         </div>
