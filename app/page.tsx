@@ -23,15 +23,17 @@ const PILLARS = [
   { h: 'Offline, always', p: 'Writes locally and syncs on reconnect. A brownout never stops the sale.' },
 ];
 
-// AIBA: the flagship AI product (aiba.pro). One floor per department, as in the app.
+// AIBA: the flagship AI product (aiba.pro). One floor per department, as in the app (ba-agent core/team.py FLOORS);
+// w = the floor's wings (rooms). Keep AIBA_WINGS in step when a wing opens.
 const AIBA_FLOORS = [
-  { n: 'I', h: 'Business Analysis', p: 'Process guides, maps and SOPs, written from your own discovery calls.' },
-  { n: 'II', h: 'Finance & Accounting', p: 'Payroll, inventory, bills, collections, and the month’s journals and tax.' },
-  { n: 'III', h: 'Sales & Customer', p: 'Posts, customer replies and quotes, drafted in your voice.' },
-  { n: 'IV', h: 'Operations', p: 'The day’s buy list, and prices that follow your costs.' },
-  { n: 'V', h: 'Development', p: 'A request turned into options, automation specs and app blueprints.' },
-  { n: 'VI', h: 'Security', p: 'What the business is connected to, and who did what.' },
+  { n: 'I', w: 1, h: 'Business Analysis', p: 'Process guides, maps and SOPs, written from your own discovery calls.' },
+  { n: 'II', w: 5, h: 'Finance & Accounting', p: 'Payroll, inventory, bills, collections, and the month’s journals and tax.' },
+  { n: 'III', w: 3, h: 'Sales & Customer', p: 'Posts, customer replies and quotes, drafted in your voice.' },
+  { n: 'IV', w: 2, h: 'Operations', p: 'The day’s buy list, and prices that follow your costs.' },
+  { n: 'V', w: 3, h: 'Development', p: 'A request turned into options, automation specs and app blueprints.' },
+  { n: 'VI', w: 2, h: 'Security', p: 'What the business is connected to, and who did what.' },
 ];
+const AIBA_WINGS = AIBA_FLOORS.reduce((t, f) => t + f.w, 0);
 const AIBA_STEPS = [
   { h: 'The AI drafts', p: 'Every room brings its work in and drafts it, around the clock.' },
   { h: 'Plain code checks', p: 'A separate checker recomputes every number. It never grades itself.' },
@@ -69,6 +71,24 @@ export default function HomePage() {
               <div className="hs-stat"><b>6</b><span>Backers</span></div>
             </div>
           </div>
+
+          {/* AIBA, the flagship: the whole building, every floor at once (drawn by ba-agent tools/hns_building.py) */}
+          <figure className="hs-ohero-aiba">
+            <a href="https://aiba.pro" className="hs-ohero-aiba-art">
+              <img
+                src="/art/aiba-building.svg"
+                width={1440}
+                height={1490}
+                fetchPriority="high"
+                alt={`The AIBA building cut open: ${AIBA_FLOORS.length} floors of AI teams at their desks, from Business Analysis on Floor 1 to Security on Floor 6, reception and a café on the ground, the owner's office on the roof`}
+              />
+            </a>
+            <figcaption className="hs-ohero-aiba-cap">
+              <span className="t"><b>Plate II · AIBA</b>The AI back office</span>
+              <span className="c"><b>{AIBA_FLOORS.length}</b> floors <i>·</i> <b>{AIBA_WINGS}</b> wings</span>
+              <a href="https://aiba.pro" className="go">aiba.pro ↗</a>
+            </figcaption>
+          </figure>
         </div>
         <div className="hs-plaque" aria-hidden="true"><b>Plate I</b>Harbour at dusk, below Mt. Isarog</div>
       </section>
@@ -115,8 +135,8 @@ export default function HomePage() {
             <span className="mk">AIBA</span> A whole back office, staffed by AI.
           </h2>
           <p className="hs-sec-p">
-            Six departments and more than twenty rooms, each running one part of the business: payroll, stock,
-            bills, posts, customer replies, process guides. You walk in each morning to one short list of what
+            {AIBA_FLOORS.length} floors and {AIBA_WINGS} wings, each wing running one part of the business: payroll,
+            stock, bills, posts, customer replies, process guides. You walk in each morning to one short list of what
             needs you.
           </p>
         </div>
@@ -130,13 +150,13 @@ export default function HomePage() {
             decoding="async"
             alt="The AIBA office at dusk, drawn from above: rows of desks for GL & Tax, Payroll, Inventory, Accounts Payable and Accounts Receivable, a glass meeting room, a pantry and reception, city lights in the windows"
           />
-          <figcaption className="hs-plaque hs-aiba-plaque"><b>Plate II</b>The AIBA office, Floor II: Finance &amp; Accounting</figcaption>
+          <figcaption className="hs-plaque hs-aiba-plaque"><b>Plate III</b>The AIBA office, Floor II: Finance &amp; Accounting</figcaption>
         </figure>
 
         <div className="hs-wrap">
           <ol className="hs-aiba-floors">
             {AIBA_FLOORS.map((f) => (
-              <li key={f.n}><span className="n">Floor {f.n}</span><h3>{f.h}</h3><p>{f.p}</p></li>
+              <li key={f.n}><span className="n">Floor {f.n} · {f.w} {f.w === 1 ? 'wing' : 'wings'}</span><h3>{f.h}</h3><p>{f.p}</p></li>
             ))}
           </ol>
 
