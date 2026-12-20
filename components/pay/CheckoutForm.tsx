@@ -55,7 +55,7 @@ export default function CheckoutForm({ planId, amount }: { planId: string; amoun
         <input id="co-phone" name="phone" type="tel" className="hs-field" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+63" autoComplete="tel" />
       </div>
 
-      {err && <p role="alert" style={{ color: '#F1A9A0', fontSize: 14, lineHeight: 1.5, margin: 0 }}>{err}</p>}
+      {err && <p role="alert" style={{ color: '#B3261E', fontSize: 14, lineHeight: 1.5, margin: 0 }}>{err}</p>}
 
       <button type="submit" className="hs-btn hs-btn-indigo" disabled={loading} style={{ justifyContent: 'center', opacity: loading ? .7 : 1 }}>
         {loading ? 'Starting secure payment…' : `Pay ${peso(amount)} with Xendit`}

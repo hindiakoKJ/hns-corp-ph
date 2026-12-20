@@ -54,16 +54,25 @@ export default function HomePage() {
       {/* nav */}
       <HomeNav />
 
-      {/* hero — the harbour painting */}
+      {/* hero — the moving sky (Studio art: public/art/sky-hero.mp4, poster sky-hero.jpg) */}
       <section className="hs-ohero">
-        <div className="hs-ohero-art" role="img" aria-label="Oil painting of a Bicol harbour at dusk: a bangka on the water below Mt. Isarog, the sun setting on the horizon" />
+        <div className="hs-ohero-art" aria-hidden="true">
+          <video autoPlay muted loop playsInline preload="metadata" poster="/art/sky-hero.jpg">
+            <source src="/art/sky-hero.mp4" type="video/mp4" />
+          </video>
+        </div>
         <div className="hs-ohero-scrim" aria-hidden="true" />
         <div className="hs-ohero-in">
           <div className="hs-ohero-copy">
             <div className="hs-badge"><span className="d" /> SEC · BIR · Naga City LGU · PhilGEPS Red Member</div>
-            <h1 className="hs-sr">HNS PH Solutions</h1>
+            <h1 className="hs-h1">Clear skies for your back office.</h1>
+            <p className="hs-sub">
+              HNS PH Solutions builds AIBA, an AI back office, and the apps Filipino businesses run on. The AI drafts the
+              work, plain code checks every number, and you give the green light.
+            </p>
             <div className="hs-acts">
-              <a href="#directory" className="hs-btn hs-btn-indigo">Browse the apps</a>
+              <a href="#aiba" className="hs-btn hs-btn-indigo">Meet AIBA</a>
+              <a href="#directory" className="hs-btn hs-btn-ghost">Browse the apps</a>
             </div>
             <div className="hs-stats">
               <div className="hs-stat"><b>12</b><span>Shipped</span></div>
@@ -71,39 +80,16 @@ export default function HomePage() {
               <div className="hs-stat"><b>6</b><span>Backers</span></div>
             </div>
           </div>
-
-          {/* AIBA, the flagship: the headline, then the whole building, every floor at once (drawn by ba-agent tools/hns_building.py) */}
-          <div className="hs-ohero-aiba">
-          <div className="hs-ohero-aiba-head">
-            <div className="hs-eyebrow">Flagship · Artificial intelligence</div>
-            <p className="hs-ohero-aiba-h">
-              <span className="mk">AIBA</span> A whole back office, staffed by AI.
-            </p>
-            <p className="hs-ohero-aiba-p">
-              {AIBA_FLOORS.length} floors and {AIBA_WINGS} wings, each wing running one part of the business: payroll,
-              stock, bills, posts, customer replies, process guides. You walk in each morning to one short list of
-              what needs you.
-            </p>
-          </div>
-          <figure className="hs-ohero-aiba-fig">
-            <a href="https://aiba.pro" className="hs-ohero-aiba-art">
-              <img
-                src="/art/aiba-building.svg"
-                width={1440}
-                height={1490}
-                fetchPriority="high"
-                alt={`The AIBA building cut open: ${AIBA_FLOORS.length} floors of AI teams at their desks, from Business Analysis on Floor 1 to Security on Floor 6, reception and a café on the ground, the owner's office on the roof`}
-              />
-            </a>
-            <figcaption className="hs-ohero-aiba-cap">
-              <span className="t"><b>Plate II · AIBA</b>The AI back office</span>
-              <span className="c"><b>{AIBA_FLOORS.length}</b> floors <i>·</i> <b>{AIBA_WINGS}</b> wings</span>
-              <a href="https://aiba.pro" className="go">aiba.pro ↗</a>
-            </figcaption>
-          </figure>
-          </div>
         </div>
-        <div className="hs-plaque" aria-hidden="true"><b>Plate I</b>Harbour at dusk, below Mt. Isarog</div>
+        <aside className="hs-glance" aria-label="Example of an AIBA morning list">
+          <div className="t">This morning in AIBA</div>
+          <ul>
+            <li><i className="g" />Payroll, Dec 16 to 31<span>Checked</span></li>
+            <li><i className="g" />Stock count<span>Checked</span></li>
+            <li><i className="a" />Supplier bills<span>Needs you</span></li>
+          </ul>
+          <div className="f">Example only. Nothing is paid or sent until you approve.</div>
+        </aside>
       </section>
 
       {/* the directory — a framed placard hung over the painting's lower edge */}
@@ -144,19 +130,26 @@ export default function HomePage() {
       <section className="hs-aiba" id="aiba" aria-labelledby="aiba-h">
         <h2 className="hs-sr" id="aiba-h">AIBA: the floors and how the work is checked</h2>
 
-        <figure className="hs-aiba-plate">
-          <img
-            src="/art/aiba-office.jpg"
-            width={2452}
-            height={1534}
-            loading="lazy"
-            decoding="async"
-            alt="The AIBA office at dusk, drawn from above: rows of desks for GL & Tax, Payroll, Inventory, Accounts Payable and Accounts Receivable, a glass meeting room, a pantry and reception, city lights in the windows"
-          />
-          <figcaption className="hs-plaque hs-aiba-plaque"><b>Plate III</b>The AIBA office, Floor II: Finance &amp; Accounting</figcaption>
-        </figure>
-
         <div className="hs-wrap">
+          <div className="hs-aiba-top">
+            <div>
+              <div className="hs-eyebrow">Flagship · Artificial intelligence</div>
+              <p className="hs-sec-h" style={{ fontFamily: 'var(--font-fraunces), Georgia, serif', color: 'var(--head)' }}>
+                <span className="mk">AIBA</span>A whole back office, staffed by AI.
+              </p>
+              <p className="hs-sec-p">
+                {AIBA_FLOORS.length} floors and {AIBA_WINGS} wings, each wing running one part of the business: payroll,
+                stock, bills, posts, customer replies, process guides. You walk in each morning to one short list of what
+                needs you.
+              </p>
+            </div>
+            <figure className="hs-aiba-plate">
+              <video autoPlay muted loop playsInline preload="metadata" poster="/art/aiba-diorama.jpg"
+                aria-label="A miniature AIBA office building cut open: small AI staff at their desks with payroll sheets, receipts and stock boxes, a garden on the roof">
+                <source src="/art/aiba-diorama.mp4" type="video/mp4" />
+              </video>
+            </figure>
+          </div>
           <ol className="hs-aiba-floors">
             {AIBA_FLOORS.map((f) => (
               <li key={f.n}><span className="n">Floor {f.n} · {f.w} {f.w === 1 ? 'wing' : 'wings'}</span><h3>{f.h}</h3><p>{f.p}</p></li>

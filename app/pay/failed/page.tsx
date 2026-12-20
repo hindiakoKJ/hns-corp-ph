@@ -14,7 +14,7 @@ export default function PayFailedPage() {
       <HomeNav />
       <section className="hs-sec hs-cta" style={{ minHeight: '52vh', display: 'grid', placeItems: 'center' }}>
         <div className="hs-wrap">
-          <div className="hs-eyebrow" style={{ marginBottom: 14, color: '#F1A9A0' }}>Payment not completed</div>
+          <div className="hs-eyebrow" style={{ marginBottom: 14, color: '#B3261E' }}>Payment not completed</div>
           <h2>That payment didn&apos;t go through.</h2>
           <p>No charge was made. You can try again, or reach us and we&apos;ll help you complete your order.</p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>

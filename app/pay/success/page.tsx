@@ -14,7 +14,7 @@ export default function PaySuccessPage() {
       <HomeNav />
       <section className="hs-sec hs-cta" style={{ minHeight: '52vh', display: 'grid', placeItems: 'center' }}>
         <div className="hs-wrap">
-          <div className="hs-eyebrow" style={{ marginBottom: 14, color: '#7FD3A6' }}>Payment received</div>
+          <div className="hs-eyebrow" style={{ marginBottom: 14, color: '#1C7A47' }}>Payment received</div>
           <h2>Thank you — your payment went through.</h2>
           <p>A receipt from Xendit is on its way to your email. We&apos;ll be in touch shortly to get you set up.</p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
