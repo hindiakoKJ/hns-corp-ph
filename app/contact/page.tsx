@@ -58,8 +58,8 @@ function ContactForm() {
     return (
       <div style={{ background: 'rgba(42,168,100,.08)', border: '1px solid rgba(42,168,100,.3)', borderRadius: 4, padding: '48px 32px', textAlign: 'center' }}>
         <div style={{ fontSize: 44, marginBottom: 14 }}>✓</div>
-        <h2 style={{ fontFamily: 'var(--font-fraunces), serif', fontSize: 26, fontWeight: 400, color: 'var(--head)', marginBottom: 10 }}>Message sent.</h2>
-        <p style={{ fontFamily: 'var(--font-hanken)', color: 'var(--mut)', marginBottom: 24 }}>We&apos;ll reply to <strong style={{ color: 'var(--txt)' }}>{email}</strong> shortly.</p>
+        <h2 style={{ fontFamily: 'var(--font-josefin), serif', fontSize: 26, fontWeight: 400, color: 'var(--head)', marginBottom: 10 }}>Message sent.</h2>
+        <p style={{ fontFamily: 'var(--font-josefin)', color: 'var(--mut)', marginBottom: 24 }}>We&apos;ll reply to <strong style={{ color: 'var(--txt)' }}>{email}</strong> shortly.</p>
         <Link href="/" style={{ color: 'var(--gold)', fontSize: 14, fontWeight: 600 }}>← Back to home</Link>
       </div>
     );
@@ -107,7 +107,7 @@ function ContactForm() {
       </div>
 
       {status === 'error' && (
-        <div style={{ background: 'rgba(240,101,90,.08)', border: '1px solid rgba(240,101,90,.3)', borderRadius: 4, padding: '12px 16px', fontSize: 14, color: '#B3261E', fontFamily: 'var(--font-hanken)' }}>
+        <div style={{ background: 'rgba(240,101,90,.08)', border: '1px solid rgba(240,101,90,.3)', borderRadius: 4, padding: '12px 16px', fontSize: 14, color: '#B3261E', fontFamily: 'var(--font-josefin)' }}>
           {errorMsg}
         </div>
       )}

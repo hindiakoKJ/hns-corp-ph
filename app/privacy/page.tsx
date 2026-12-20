@@ -20,7 +20,7 @@ export default function PrivacyPage() {
         <section className="hs-phero">
           <div className="relative z-10 max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Legal</p>
-            <h1 className="mb-3 text-4xl font-normal tracking-tight text-[#0F1D3F] md:text-6xl [font-family:var(--font-fraunces),serif]">Privacy Policy</h1>
+            <h1 className="mb-3 text-4xl font-normal tracking-tight text-[#0F1D3F] md:text-6xl [font-family:var(--font-josefin),serif]">Privacy Policy</h1>
             <p className="text-base text-white/80">Last updated: {LAST_UPDATED}</p>
           </div>
         </section>
@@ -186,7 +186,7 @@ export default function PrivacyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="mb-4 text-2xl font-normal text-[#0F1D3F] [font-family:var(--font-fraunces),serif]">{title}</h2>
+      <h2 className="mb-4 text-2xl font-normal text-[#0F1D3F] [font-family:var(--font-josefin),serif]">{title}</h2>
       {children}
     </div>
   );

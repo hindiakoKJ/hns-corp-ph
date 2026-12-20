@@ -134,7 +134,7 @@ export default function HomePage() {
           <div className="hs-aiba-top">
             <div>
               <div className="hs-eyebrow">Flagship · Artificial intelligence</div>
-              <p className="hs-sec-h" style={{ fontFamily: 'var(--font-fraunces), Georgia, serif', color: 'var(--head)' }}>
+              <p className="hs-sec-h" style={{ fontFamily: 'var(--font-josefin), Georgia, serif', color: 'var(--head)' }}>
                 <span className="mk">AIBA</span>A whole back office, staffed by AI.
               </p>
               <p className="hs-sec-p">

@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Manrope, IBM_Plex_Mono, Fraunces, Anton, DM_Serif_Display, Cormorant_Garamond } from 'next/font/google';
+import { Space_Grotesk, Manrope, IBM_Plex_Mono, Fraunces, Anton, DM_Serif_Display, Cormorant_Garamond, Josefin_Sans } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
+
+// Josefin Sans: the site font for headlines and text (KJ's pick S, 2026-12-20).
+const josefin = Josefin_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--font-josefin', display: 'swap' });
 
 // Poster/brutalist display for the look-a mockup.
 const anton = Anton({ subsets: ['latin'], weight: ['400'], variable: '--font-anton', display: 'swap' });
@@ -82,7 +85,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${manrope.variable} ${plexMono.variable} ${fraunces.variable} ${dmSerif.variable} ${anton.variable} ${hanken.variable} ${cormorant.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${manrope.variable} ${plexMono.variable} ${fraunces.variable} ${dmSerif.variable} ${anton.variable} ${hanken.variable} ${cormorant.variable} ${josefin.variable}`}>
       <body>{children}</body>
     </html>
   );
