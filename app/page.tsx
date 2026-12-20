@@ -134,7 +134,7 @@ export default function HomePage() {
           <div className="hs-aiba-top">
             <div>
               <div className="hs-eyebrow">Flagship · Artificial intelligence</div>
-              <p className="hs-sec-h" style={{ fontFamily: 'var(--font-josefin), Georgia, serif', color: 'var(--head)' }}>
+              <p className="hs-sec-h" style={{ fontFamily: "'Josefin Sans', Georgia, serif", color: 'var(--head)' }}>
                 <span className="mk">AIBA</span>A whole back office, staffed by AI.
               </p>
               <p className="hs-sec-p">
@@ -164,7 +164,7 @@ export default function HomePage() {
 
           <div className="hs-aiba-acts">
             <a href="https://aiba.pro" className="hs-btn hs-btn-indigo">Visit aiba.pro ↗</a>
-            <Link href="/contact" className="hs-btn hs-btn-ghost">Talk to us about AIBA</Link>
+            <Link href="/contact?topic=aiba" className="hs-btn hs-btn-ghost">Talk to us about AIBA</Link>
             <span className="hs-aiba-note">Early access, by invitation</span>
           </div>
         </div>

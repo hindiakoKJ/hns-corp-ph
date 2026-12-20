@@ -1,66 +1,51 @@
 import type { Metadata } from 'next';
-import { Space_Grotesk, Manrope, IBM_Plex_Mono, Fraunces, Anton, DM_Serif_Display, Cormorant_Garamond, Josefin_Sans } from 'next/font/google';
 import localFont from 'next/font/local';
 import './globals.css';
 
-// Josefin Sans: the site font for headlines and text (KJ's pick S, 2026-12-20).
-const josefin = Josefin_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700'], style: ['normal', 'italic'], variable: '--font-josefin', display: 'swap' });
+// Every font is self-hosted from app/fonts (latin subset, from Fontsource; SIL Open Font License).
+// Nothing is fetched from Google Fonts at build time: next/font/google 15.5 crashes when Google
+// returns its newer extension-less font links, which failed builds at random.
 
-// Poster/brutalist display for the look-a mockup.
-const anton = Anton({ subsets: ['latin'], weight: ['400'], variable: '--font-anton', display: 'swap' });
+// Headlines: DM Serif Display.
+const dmSerif = localFont({
+  src: [
+    { path: './fonts/DMSerifDisplay-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/DMSerifDisplay-latin-italic.woff2', weight: '400', style: 'italic' },
+  ],
+  variable: '--font-display', display: 'swap',
+});
 
-// Clean body sans for the indigo homepage (pairs with Fraunces headlines).
-// Self-hosted: Google Fonts now serves Hanken Grotesk through extension-less
-// /l/font links that next/font/google 15.5 cannot read, which broke every build.
+// Running copy for the oil-painting theme.
+const cormorant = localFont({
+  src: [
+    { path: './fonts/CormorantGaramond-latin.woff2', weight: '300 700', style: 'normal' },
+    { path: './fonts/CormorantGaramond-latin-italic.woff2', weight: '300 700', style: 'italic' },
+  ],
+  variable: '--font-cormorant', display: 'swap',
+});
+
+// Small UI text.
 const hanken = localFont({ src: './fonts/HankenGrotesk-latin.woff2', weight: '400 700', variable: '--font-hanken', display: 'swap' });
 
-// Editorial display serif for the studio-direction homepage.
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '900'],
-  style: ['normal', 'italic'],
-  variable: '--font-fraunces',
-  display: 'swap',
+// Older design directions and the /styles lab still use these.
+const fraunces = localFont({
+  src: [
+    { path: './fonts/Fraunces-latin.woff2', weight: '100 900', style: 'normal' },
+    { path: './fonts/Fraunces-latin-italic.woff2', weight: '100 900', style: 'italic' },
+  ],
+  variable: '--font-fraunces', display: 'swap',
 });
-
-// Dramatic Didone display serif for the headlines (replaces Fraunces).
-const dmSerif = DM_Serif_Display({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-  display: 'swap',
-});
-
-// Classical reading serif for the oil-painting theme (running copy; DM Serif Display stays the headline face).
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-cormorant',
-  display: 'swap',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-space-grotesk',
-  display: 'swap',
-});
-
-const manrope = Manrope({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-manrope',
-  display: 'swap',
-});
-
-// Monospace for the terminal-direction homepage.
-const plexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-plex-mono',
-  display: 'swap',
+const spaceGrotesk = localFont({ src: './fonts/SpaceGrotesk-latin.woff2', weight: '300 700', variable: '--font-space-grotesk', display: 'swap' });
+const manrope = localFont({ src: './fonts/Manrope-latin.woff2', weight: '200 800', variable: '--font-manrope', display: 'swap' });
+const anton = localFont({ src: './fonts/Anton-latin.woff2', weight: '400', variable: '--font-anton', display: 'swap' });
+const plexMono = localFont({
+  src: [
+    { path: './fonts/IBMPlexMono-latin-400.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/IBMPlexMono-latin-500.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/IBMPlexMono-latin-600.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/IBMPlexMono-latin-700.woff2', weight: '700', style: 'normal' },
+  ],
+  variable: '--font-plex-mono', display: 'swap',
 });
 
 export const metadata: Metadata = {
@@ -85,7 +70,14 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${manrope.variable} ${plexMono.variable} ${fraunces.variable} ${dmSerif.variable} ${anton.variable} ${hanken.variable} ${cormorant.variable} ${josefin.variable}`}>
+    <html lang="en" className={`${spaceGrotesk.variable} ${manrope.variable} ${plexMono.variable} ${fraunces.variable} ${dmSerif.variable} ${anton.variable} ${hanken.variable} ${cormorant.variable}`}>
+      <head>
+        {/* Josefin Sans, the site font (KJ's pick S, 2026-12-20): loaded in the browser like /styles does, so builds stay offline */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" />
+      </head>
       <body>{children}</body>
     </html>
   );

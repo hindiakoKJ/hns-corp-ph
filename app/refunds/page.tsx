@@ -18,7 +18,7 @@ export default function RefundsPage() {
         <section className="hs-phero">
           <div className="relative z-10 max-w-2xl">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/80">Legal</p>
-            <h1 className="mb-3 text-4xl font-normal tracking-tight text-[#0F1D3F] md:text-6xl [font-family:var(--font-josefin),serif]">Refunds &amp; Returns</h1>
+            <h1 className="mb-3 text-4xl font-semibold tracking-tight text-[#0F1D3F] md:text-6xl [font-family:'Josefin_Sans',sans-serif]">Refunds &amp; Returns</h1>
             <p className="text-base text-white/80">Last updated: {LAST_UPDATED}</p>
           </div>
         </section>
@@ -89,7 +89,7 @@ export default function RefundsPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h2 className="mb-4 text-2xl font-normal text-[#0F1D3F] [font-family:var(--font-josefin),serif]">{title}</h2>
+      <h2 className="mb-4 text-2xl font-semibold text-[#0F1D3F] [font-family:'Josefin_Sans',sans-serif]">{title}</h2>
       {children}
     </div>
   );
