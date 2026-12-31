@@ -265,6 +265,28 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+
+          {/* YMS — Yard Control, the second proof (manual screenshots from yms-platform, demo data) */}
+          <div className="hs-proof hs-pp hs-yms">
+            <div className="hs-yms-shots">
+              <img className="desk" src="/art/yms-board.jpg" width={800} height={531} loading="lazy" decoding="async"
+                alt="Yard Control's Yard Board: boxes in the yard, room left for 40ft and 20ft boxes, today's gate moves and collections" />
+              <img className="phone" src="/art/yms-spotter.jpg" width={390} height={640} loading="lazy" decoding="async"
+                alt="Yard Control's Spotter screen on a phone: the next box to move and where it stands" />
+            </div>
+            <div className="hs-pp-copy">
+              <div className="hs-eyebrow">Built for a container yard</div>
+              <h3>Yard Control <span className="tag">YMS</span></h3>
+              <p>
+                A yard management system we built for Glorick Container Yard in Valenzuela City. It shows how many boxes still
+                fit, finds any container by its spot, prices lift-off, storage and lift-on automatically at a cashier counter
+                with printed slips, and tells the crane crew which boxes to move on their phones.
+              </p>
+              <div className="acts">
+                <Link href="/contact?topic=custom" className="hs-btn hs-btn-indigo">Start a build</Link>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
