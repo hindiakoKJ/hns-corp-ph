@@ -170,6 +170,32 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Lobstorm — spotlight with both ways to play */}
+      <section className="hs-sec hs-lob" id="lobstorm" aria-labelledby="lob-h">
+        <div className="hs-wrap hs-lob-in">
+          <a href="https://lobstorm.com" className="hs-lob-art">
+            <img src="/art/lobstorm-share.jpg" width={1200} height={630} loading="lazy" decoding="async"
+              alt="Lobstorm, a turn-based multiplayer artillery game for Android" />
+          </a>
+          <div className="hs-lob-copy">
+            <div className="hs-lob-brand">
+              <img src="/logos/lobstorm-icon.png" width={56} height={56} alt="" />
+              <div className="hs-eyebrow">On Google Play · Free to play</div>
+            </div>
+            <h2 className="hs-sec-h" id="lob-h">Lobstorm</h2>
+            <p className="hs-sec-p">
+              A free turn-based multiplayer artillery game for Android. Pick a ride, read the wind, set your angle and
+              power, and blast the ground out from under your rivals.
+            </p>
+            <div className="hs-lob-acts">
+              <a href="https://play.google.com/store/apps/details?id=com.lobstorm" className="hs-btn hs-btn-indigo">Get it on Google Play ↗</a>
+              <a href="https://lobstorm.com" className="hs-btn hs-btn-ghost">Play in your browser ↗</a>
+            </div>
+            <p className="hs-lob-note">Free to play, with optional in-app purchases. The browser version at lobstorm.com is for fun matches.</p>
+          </div>
+        </div>
+      </section>
+
       {/* finder + products */}
       <section className="hs-sec" id="find">
         <div className="hs-wrap" id="products">

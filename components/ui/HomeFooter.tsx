@@ -31,6 +31,7 @@ export default function HomeFooter() {
           <Link href="/clerque">Clerque</Link>
           <Link href="/sariassist">SariAssist</Link>
           <Link href="/cvassist">CVAssist</Link>
+          <a href="https://lobstorm.com">Lobstorm</a>
         </div>
         <div className="hs-foot-col">
           <h4>Platform</h4>
