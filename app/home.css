@@ -551,3 +551,16 @@
   .hs-aiba-floors, .hs-aiba-steps { grid-template-columns: 1fr; }
   .hs-aiba-floors { margin-top: 48px; }
 }
+
+/* ── Lobstorm spotlight ─────────────────────────────────────────────────── */
+.hs-lob { padding-bottom: 40px; }
+.hs-lob-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.hs-lob-art { display: block; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 60px -32px rgba(15,29,63,.55); border: 1px solid var(--line2); }
+.hs-lob-art img { display: block; width: 100%; height: auto; transition: transform .3s; }
+.hs-lob-art:hover img { transform: scale(1.02); }
+.hs-lob-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.hs-lob-brand img { width: 56px; height: 56px; border-radius: 14px; box-shadow: 0 8px 18px -10px rgba(15,29,63,.5); }
+.hs-lob-acts { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+.hs-lob-note { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
+@media (max-width: 860px) { .hs-lob-in { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .hs-lob-art img { transition: none; } }

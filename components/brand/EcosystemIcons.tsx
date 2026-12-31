@@ -162,6 +162,20 @@ export function MyMomentsIcon({ color = 'currentColor', ...p }: IconProps) {
   );
 }
 
+// Lobstorm — a turn-based artillery game: a cannon on a ridge and the shot's dashed arc.
+export function LobstormIcon({ color = 'currentColor', ...p }: IconProps) {
+  const s = stroke(color);
+  return (
+    <Svg {...p}>
+      <path d="M6 54c10-8 18-8 26-3s16 5 26-3" {...s} />
+      <path d="M14 46l10-7" {...s} />
+      <circle cx="13" cy="47" r="4" {...s} />
+      <path d="M26 36C32 18 46 12 56 22" {...s} strokeDasharray="3 5" />
+      <circle cx="57" cy="26" r="2.5" {...s} />
+    </Svg>
+  );
+}
+
 export const ECO_ICONS = {
   HNScorpPH:     HNScorpPHIcon,
   Clerque:       ClerqueIcon,
@@ -176,6 +190,7 @@ export const ECO_ICONS = {
   MyMoments:     MyMomentsIcon,
   LOCATR:        LocatrIcon,
   KonekBarangay: KonekBarangayIcon,
+  Lobstorm:      LobstormIcon,
 } as const;
 
 export type EcoIconName = keyof typeof ECO_ICONS;

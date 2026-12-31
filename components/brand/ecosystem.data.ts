@@ -33,5 +33,6 @@ export const ECO_PRODUCTS: EcoProduct[] = [
   { key: 'Sangguni',      name: 'Sangguni',      accent: '#5B8BF0', kind: 'Government · LGU',                        status: 'live', href: '#', gov: true,                       logo: '/logos/sangguni-icon.svg' },
   { key: 'KonekBarangay', name: 'KonekBarangay', accent: '#3D7BFF', kind: 'Government · Barangay level',             status: 'live', href: '#', gov: true,                       logo: '/logos/konekbarangay-icon.svg' },
   { key: 'Steady',        name: 'Steady',        accent: '#37D9A0', kind: 'Health companion — seizure logging',      status: 'live', href: '/steady',                           logo: '/logos/steady-icon.png' },
+  { key: 'Lobstorm',      name: 'Lobstorm',      accent: '#E2552E', kind: 'Turn-based multiplayer artillery game for Android', status: 'live', href: 'https://lobstorm.com', logo: '/logos/lobstorm-icon.png' },
   { key: 'LOCATR',        name: 'LOCATR',        accent: '#2BC4DE', kind: 'Verified rental · Philippines',           status: 'soon', href: 'https://locatr.hnscorpph.com',      logo: '/logos/locatr-icon.svg' },
 ];
