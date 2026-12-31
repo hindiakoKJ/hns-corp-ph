@@ -580,3 +580,11 @@
   .hs-pp-shots img { width: min(42vw, 170px); }
 }
 @media (prefers-reduced-motion: reduce) { .hs-pp-shots img { transition: none; } }
+
+/* ── YMS proof: the desktop board with the spotter phone over its corner ── */
+.hs-proof.hs-yms { margin-top: 18px; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+.hs-yms-shots { position: relative; padding: 0 34px 34px 0; }
+.hs-yms-shots .desk { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line2); box-shadow: 0 24px 44px -26px rgba(15,29,63,.55); }
+.hs-yms-shots .phone { position: absolute; right: 0; bottom: 0; width: 28%; height: auto; border-radius: 18px; border: 5px solid var(--ink); background: var(--ink); box-shadow: 0 24px 44px -20px rgba(15,29,63,.7); }
+.hs-pp-copy h3 .tag { font-size: .42em; font-weight: 600; letter-spacing: .08em; color: var(--sky); border: 1px solid var(--line2); border-radius: 999px; padding: 3px 10px; vertical-align: middle; margin-left: 6px; }
+@media (max-width: 760px) { .hs-proof.hs-yms { grid-template-columns: 1fr; } .hs-yms-shots { padding: 0 22px 22px 0; } }
