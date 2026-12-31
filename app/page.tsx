@@ -243,14 +243,26 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="hs-proof">
-            <p>
-              <strong>PicklePop</strong> (<a href="https://picklepop.cc" target="_blank" rel="noopener noreferrer">picklepop.cc</a>) is one we shipped —
-              a court-booking app we built for a Philippine pickleball club, live and taking reservations today.
-            </p>
-            <div className="acts">
-              <Link href="/contact?topic=custom" className="hs-btn hs-btn-indigo">Start a build</Link>
-              <a href="https://picklepop.cc" target="_blank" rel="noopener noreferrer" className="hs-btn hs-btn-ghost">See PicklePop ↗</a>
+          {/* PicklePop — the proof, with two real screens from the app (courtside public/guide) */}
+          <div className="hs-proof hs-pp">
+            <a href="https://picklepop.cc" target="_blank" rel="noopener noreferrer" className="hs-pp-shots" aria-label="PicklePop on picklepop.cc">
+              <img src="/art/picklepop-booking.jpg" width={520} height={1125} loading="lazy" decoding="async"
+                alt="PicklePop's booking screen: three courts by the hour, open slots at ₱250 an hour" />
+              <img src="/art/picklepop-openplay.jpg" width={520} height={1125} loading="lazy" decoding="async"
+                alt="PicklePop's Open Play screen: join a club-run session by the seat, by skill level and date" />
+            </a>
+            <div className="hs-pp-copy">
+              <div className="hs-eyebrow">One we shipped</div>
+              <h3>PicklePop</h3>
+              <p>
+                A court-booking app we built for a Philippine pickleball club, live and taking reservations today at{' '}
+                <a href="https://picklepop.cc" target="_blank" rel="noopener noreferrer">picklepop.cc</a>. Players book courts by the
+                hour, join Open Play by the seat, and pay by QR.
+              </p>
+              <div className="acts">
+                <Link href="/contact?topic=custom" className="hs-btn hs-btn-indigo">Start a build</Link>
+                <a href="https://picklepop.cc" target="_blank" rel="noopener noreferrer" className="hs-btn hs-btn-ghost">See PicklePop ↗</a>
+              </div>
             </div>
           </div>
         </div>
