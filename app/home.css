@@ -564,3 +564,19 @@
 .hs-lob-note { margin: 14px 0 0; font-size: 13px; color: var(--dim); }
 @media (max-width: 860px) { .hs-lob-in { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .hs-lob-art img { transition: none; } }
+
+/* ── PicklePop proof: two phone screens beside the copy ────────────────── */
+.hs-proof.hs-pp { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(24px, 4vw, 52px); align-items: center; padding: clamp(20px, 3vw, 36px); }
+.hs-pp-shots { display: flex; gap: 14px; align-items: flex-start; }
+.hs-pp-shots img { display: block; width: clamp(130px, 14vw, 190px); height: auto; border-radius: 22px; border: 6px solid var(--ink); box-shadow: 0 24px 44px -26px rgba(15,29,63,.6); background: var(--ink); transition: transform .3s; }
+.hs-pp-shots img + img { margin-top: 34px; }
+.hs-pp-shots:hover img { transform: translateY(-3px); }
+.hs-pp-copy h3 { font-size: clamp(26px, 2.6vw, 34px); margin: 10px 0 10px; color: var(--head); }
+.hs-pp-copy p { margin: 0; max-width: 54ch; }
+.hs-pp-copy .acts { margin-top: 22px; }
+@media (max-width: 760px) {
+  .hs-proof.hs-pp { grid-template-columns: 1fr; }
+  .hs-pp-shots { justify-content: center; }
+  .hs-pp-shots img { width: min(42vw, 170px); }
+}
+@media (prefers-reduced-motion: reduce) { .hs-pp-shots img { transition: none; } }
